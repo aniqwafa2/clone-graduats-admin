@@ -17,7 +17,7 @@
     <div class="flex w-full overflow-x-auto p-2 my-5">
         @foreach ($data->quizQuestions as $item)
             <div class="relative inline-block p-4">
-                <x-button wire:click="changeQuestion({{$item->number}})"
+                <x-button wire:click="changeQuestion({{ $item->number }})"
                     class="btn-square {{ $item->number === $currentQuestionNumber ? 'btn-secondary' : 'btn-primary' }}">
                     {{ $item->number }}
                 </x-button>
@@ -30,50 +30,44 @@
         </div>
     </div>
     @if ($selectedQuestionData)
-        <x-form wire:submit="saveQuestion">
-            <div class="block mb-10">
-
-                @php
-                    $config = [
-                        'min_height' => 500,
-                        'toolbar' =>
-                            'undo redo| styles | bold italic | alignleft aligncenter alignright alignjustify| forecolor backcolor| align bullist numlist | outdent indent | quickimage quicktable',
-                    ];
-                @endphp
-                <x-editor wire:model="question" label="Question" disk="public" folder="quiz_resources"
-                    :config="$config" />
-
+        <label for="question-fields my-5">
+            <div class="label">
+                <span class="label-text font-semibold">Question</span>
             </div>
-
-
-            <div class="flex gap-2">
-                @php
-                    $configOption = [
-                        'toolbar' =>
-                            'undo redo| styles | bold italic | alignleft aligncenter alignright alignjustify| forecolor backcolor| align bullist numlist | outdent indent | quickimage quicktable',
-                    ];
-                @endphp
-
-                @foreach (range('A', 'D') as $char)
-                    <x-editor wire:model="answerOptions.{{$char}}" label="Option {{ $char }}" disk="public"
-                        folder="quiz_resources" :config="$configOption" />
+            @livewire('components.summernote', ['value' => $question, 'type' => 'question', 'char' => null])
+        </label>
+        <br>
+        <label for="option-fields mb-5 mt-10">
+            <div class="label">
+                <span class="label-text font-semibold">Options</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                @foreach ($answerOptions as $char => $option)
+                    <div>
+                        <div class="label">
+                            <span class="label-text font-semibold">{{ $char }}.</span>
+                        </div>
+                        <livewire:components.summernote :value="$option" :type="'type'" :char="$char"
+                            :key="$char" />
+                    </div>
                 @endforeach
-
             </div>
-            <label class="form-control my-5">
-                <div class="label">
-                    <span class="label-text font-semibold">Answer Key</span>
-                </div>
-                <select class="select select-primary w-full" wire:model="answerKey">
-                    <option disabled selected value=null>Select The Answer Key</option>
-                    @foreach (range('A', 'D') as $optionChar)
-                        <option value="{{ $optionChar }}">
-                            {{ $optionChar }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <x-button label="Save" class="btn-primary btn-block mt-10" type="submit" spinner="saveQuestion" />
-        </x-form>
+        </label>
+        <label class="form-control my-5">
+            <div class="label">
+                <span class="label-text font-semibold">Answer Key</span>
+            </div>
+            <select class="select select-primary w-full" wire:model="answerKey">
+                <option disabled selected value=null>Select The Answer Key</option>
+                @foreach (range('A', 'D') as $optionChar)
+                    <option value="{{ $optionChar }}">
+                        {{ $optionChar }}</option>
+                @endforeach
+            </select>
+        </label>
+        <div wire:loading.remove wire:target.except="saveQuestion">
+            <x-button label="Save" class="btn-primary btn-block mt-10" wire:click="saveQuestion"
+                spinner="saveQuestion" />
+        </div>
     @endif
-
 </div>

@@ -5,12 +5,15 @@ namespace App\Livewire\Auth;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Mary\Traits\Toast;
 
 #[Layout('components.layouts.guest')]
 class Login extends Component
 {
 
     public $email, $password;
+
+    use Toast;
 
     public function render()
     {
@@ -25,10 +28,16 @@ class Login extends Component
         ]);
 
         if (Auth::attempt(['email' => $this->email, 'password' => $this->password])) {
-            session()->flash('message', 'Login successful.');
-            $this->redirectRoute('dashboard');
+            $user = Auth::user();
+            if ($user->hasRole('admin')) {
+                session()->flash('message', 'Login successful.');
+                $this->redirectRoute('dashboard');
+            } else {
+                Auth::logout();
+                $this->error("Invalid credentials.");
+            }
         } else {
-            session()->flash('error', 'Invalid credentials.');
+            $this->error("Invalid credentials.");
         }
     }
 }

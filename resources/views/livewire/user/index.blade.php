@@ -37,27 +37,27 @@
                     </div>
                     <div class="grid grid-cols-2 text-sm w-full">
                         <div class="grid grid-cols-2">
-                            <div class="px-4 py-2 font-semibold text-white">First Name</div>
+                            <div class="px-4 py-2 font-semibold ">First Name</div>
                             <div class="px-4 py-2">{{ $data->userProfile->first_name ?? '-' }}</div>
                         </div>
                         <div class="grid grid-cols-2">
-                            <div class="px-4 py-2 font-semibold text-white">Last Name</div>
+                            <div class="px-4 py-2 font-semibold ">Last Name</div>
                             <div class="px-4 py-2">{{ $data->userProfile->last_name ?? '-' }}</div>
                         </div>
                         <div class="grid grid-cols-2">
-                            <div class="px-4 py-2 font-semibold text-white">Birth</div>
+                            <div class="px-4 py-2 font-semibold ">Birth</div>
                             <div class="px-4 py-2">{{ $data->userProfile->date_of_birth ?? '-' }}</div>
                         </div>
                         <div class="grid grid-cols-2">
-                            <div class="px-4 py-2 font-semibold text-white">Contact No.</div>
+                            <div class="px-4 py-2 font-semibold ">Contact Number</div>
                             <div class="px-4 py-2">{{ $data->userProfile->phone ?? '-' }}</div>
                         </div>
                         <div class="grid grid-cols-2">
-                            <div class="px-4 py-2 font-semibold text-white">Current Address</div>
+                            <div class="px-4 py-2 font-semibold ">Current Address</div>
                             <div class="px-4 py-2">{{ $data->userProfile->address ?? '-' }}</div>
                         </div>
                         <div class="grid grid-cols-2">
-                            <div class="px-4 py-2 font-semibold text-white">Bio</div>
+                            <div class="px-4 py-2 font-semibold ">Bio</div>
                             <div class="px-4 py-2">{{ $data->userProfile->bio ?? '-' }}</div>
                         </div>
                     </div>

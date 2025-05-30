@@ -5,6 +5,8 @@ namespace App\Livewire\Course;
 use App\Models\ModuleResource;
 use App\Models\QuizQuestion;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Quiz extends Component
@@ -16,6 +18,8 @@ class Quiz extends Component
 
     public $question, $answerKey, $answerOptions;
     public $currentQuestionNumber = 1;
+
+    public $content;
 
     private function initializeOptions()
     {
@@ -46,6 +50,17 @@ class Quiz extends Component
     public function render()
     {
         return view('livewire.course.quiz');
+    }
+
+    #[On('update-value-from-editor')]
+    public function updateValueFromEditor($value, $type, $char)
+    {
+        $this->content = $value;
+        if($type=="question"){
+            $this->question = $value;
+        }else{
+            $this->answerOptions[$char] = $value;
+        }
     }
 
     public function save()
@@ -102,6 +117,8 @@ class Quiz extends Component
 
     public function saveQuestion()
     {
+
+        //dd($this->question, $this->content, $this->answerOptions);
         DB::beginTransaction();
         try {
             $quizQuestion = QuizQuestion::find($this->selectedQuestionData->id);
@@ -118,5 +135,7 @@ class Quiz extends Component
         } catch (\Throwable $th) {
             DB::rollBack();
         }
+
+        $this->render();
     }
 }

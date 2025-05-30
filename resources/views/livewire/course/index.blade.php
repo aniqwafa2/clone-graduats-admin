@@ -9,7 +9,7 @@
     </x-header>
 
     <div class=" overflow-x-auto">
-        <x-table :headers="$headers" :rows="$datas" >
+        <x-table :headers="$headers" :rows="$datas" with-pagination>
 
             {{-- Notice the `dot` notation for nested attribute cell's slot --}}
             @scope('cell_number', $datas)

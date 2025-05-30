@@ -60,11 +60,7 @@ class Index extends Component
             }
             $data->name = $this->name;
             $data->save();
-            $this->id = null;
-            $this->name = null;
-            $this->icon = null;
-            $this->iconPath = null;
-            $this->modalEdit = false;
+            $this->reset('id','name','icon','iconPath','modalEdit');
         }
     }
 
@@ -86,24 +82,16 @@ class Index extends Component
             'icon' => $path
         ]);
 
-        $this->name = null;
-        $this->icon = null;
-        $this->modalAdd = false;
+        $this->reset('name','icon','modalAdd');
     }
 
     public function closeModalEdit()
     {
-        $this->name = null;
-        $this->icon = null;
-        $this->id = null;
-        $this->iconPath = null;
-        $this->modalEdit = false;
+        $this->reset('id','name','icon','iconPath','modalEdit');
     }
 
     public function closeModalAdd()
     {
-        $this->name = null;
-        $this->icon = null;
-        $this->modalAdd = false;
+        $this->reset('name','icon','modalAdd');
     }
 }

@@ -7,9 +7,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
 
-    {{-- TinyMCE --}}
-    <script src="https://cdn.tiny.cloud/1/mttar1d341i8go3h2zdb3lbwiaovussuabpfmo6kl82n939d/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
-
     {{--  Currency  --}}
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/robsontenorio/mary@0.44.2/libs/currency/currency.js">
     </script>
@@ -98,12 +95,12 @@
 
                 <x-menu-item title="Dashboard" icon="o-chart-bar-square" link="/dashboard" />
                 <x-menu-item title="Course" icon="o-book-open" link="/course" />
+                <x-menu-item title="Order" icon="o-shopping-cart" link="/order" />
                 <x-menu-sub title="Settings" icon="o-cog-6-tooth">
                     <x-menu-item title="Category" icon="o-queue-list" link="/category" />
                     <x-menu-item title="Benefit" icon="o-queue-list" link="/benefit" />
                     <x-menu-item title="Type" icon="o-queue-list" link="/type" />
                     <x-menu-item title="Learning Mode" icon="o-queue-list" link="/learning-mode" />
-                    <x-menu-item title="Lesson Type" icon="o-queue-list" link="/lesson-type" />
                 </x-menu-sub>
                 <x-menu-item title="User" icon="o-user-group" link="/user" />
                 <x-menu-item title="Mentor" icon="o-users" link="/mentor" />

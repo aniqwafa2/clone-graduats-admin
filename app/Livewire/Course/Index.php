@@ -30,7 +30,7 @@ class Index extends Component
 
     public function render()
     {
-        $data = Course::where('title', 'like', '%' . $this->search . '%')->with('type', 'learningMode')->paginate(10);
+        $data = Course::where('title', 'like', '%' . $this->search . '%')->with('type', 'learningMode')->paginate(5);
         $courseTypes = Type::all();
         $courseCategories = Category::all();
         $courseLearningModes = LearningMode::all();
@@ -68,7 +68,6 @@ class Index extends Component
                 'place' => 'required',
                 'typeId' => 'required',
                 'learningModeId' => 'required',
-                'linkVideo' => 'required',
             ],
 
         );
@@ -125,56 +124,56 @@ class Index extends Component
             ]);
         }
 
-        $this->title = null;
-        $this->description = null;
-        $this->price = null;
-        $this->discount = null;
-        $this->mentor = null;
-        $this->picture = null;
-        $this->linkVideo = null;
-        $this->place = null;
-        $this->isQuotaLimited = null;
-        $this->quota = null;
-        $this->isRegistrationLimited = null;
-        $this->registrationStart = null;
-        $this->registrationEnd = null;
-        $this->isAccessLimited = null;
-        $this->accessStart = null;
-        $this->accessEnd = null;
-        $this->typeId = null;
-        $this->learningModeId = null;
-
-        $this->categoryIds = [];
-        $this->benefitIds = [];
-
-        $this->modalAdd = false;
+        $this->reset(
+            'title',
+            'description',
+            'price',
+            'mentor',
+            'discount',
+            'picture',
+            'linkVideo',
+            'place',
+            'isQuotaLimited',
+            'quota',
+            'isRegistrationLimited',
+            'registrationStart',
+            'registrationEnd',
+            'isAccessLimited',
+            'accessStart',
+            'accessEnd',
+            'typeId',
+            'learningModeId',
+            'categoryIds',
+            'benefitIds',
+            'modalAdd'
+        );
     }
 
     public function closeModalAdd()
     {
-        $this->title = null;
-        $this->description = null;
-        $this->price = null;
-        $this->mentor = null;
-        $this->discount = null;
-        $this->picture = null;
-        $this->linkVideo = null;
-        $this->place = null;
-        $this->isQuotaLimited = null;
-        $this->quota = null;
-        $this->isRegistrationLimited = null;
-        $this->registrationStart = null;
-        $this->registrationEnd = null;
-        $this->isAccessLimited = null;
-        $this->accessStart = null;
-        $this->accessEnd = null;
-        $this->typeId = null;
-        $this->learningModeId = null;
-
-        $this->categoryIds = [];
-        $this->benefitIds = [];
-
-        $this->modalAdd = false;
+        $this->reset(
+            'title',
+            'description',
+            'price',
+            'mentor',
+            'discount',
+            'picture',
+            'linkVideo',
+            'place',
+            'isQuotaLimited',
+            'quota',
+            'isRegistrationLimited',
+            'registrationStart',
+            'registrationEnd',
+            'isAccessLimited',
+            'accessStart',
+            'accessEnd',
+            'typeId',
+            'learningModeId',
+            'categoryIds',
+            'benefitIds',
+            'modalAdd'
+        );
     }
 
     public function viewDetail($id)

@@ -15,6 +15,7 @@ use App\Livewire\Dashboard\Index as DashboardIndex;
 use App\Livewire\LearningMode\Index as LearningModeIndex;
 use App\Livewire\LessonType\Index as LessonTypeIndex;
 use App\Livewire\Mentor\Index as MentorIndex;
+use App\Livewire\Order\Index as OrderIndex;
 use App\Livewire\Type\Index as TypeIndex;
 use App\Livewire\User\Index;
 use App\Livewire\Welcome;
@@ -33,35 +34,34 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 |
 */
 
-Route::get('/', Welcome::class);
+// Route::get('/', Welcome::class);
 Route::get('/login', Login::class)->name('login');
-Route::get('/dashboard', DashboardIndex::class)->name('dashboard');
 
+Route::middleware(['auth'])->group(function () {
+    Route::get('/', DashboardIndex::class)->name('home');
+    Route::get('/dashboard', DashboardIndex::class)->name('dashboard');
+    Route::get('/logout', function () {
+        Auth::logout();
+        return redirect('/login');
+    })->name('logout');
 
-Route::get('/logout', function () {
-    Auth::logout();
-    return redirect('/login');
-})->name('logout');
+    Route::get('/category', CategoryIndex::class);
+    Route::get('/type', TypeIndex::class);
+    Route::get('/learning-mode', LearningModeIndex::class);
+    Route::get('/benefit', BenefitIndex::class);
 
+    Route::get('/order', OrderIndex::class);
 
-Route::get('/category', CategoryIndex::class);
-Route::get('/type', TypeIndex::class);
-Route::get('/learning-mode', LearningModeIndex::class);
-Route::get('/benefit', BenefitIndex::class);
-Route::get('/lesson-type', LessonTypeIndex::class);
+    Route::get('/course', CourseIndex::class);
+    Route::get('/course/{id}', CourseDetail::class);
+    Route::get('/course/{id}/module/{moduleId}', CourseModule::class);
+    Route::get('/course/{id}/module/{moduleId}/text/{scId}', Text::class);
+    Route::get('/course/{id}/module/{moduleId}/video/{scId}', Video::class);
+    Route::get('/course/{id}/module/{moduleId}/assignment/{scId}', Assignment::class);
+    Route::get('/course/{id}/module/{moduleId}/quiz/{scId}', Quiz::class);
+    Route::get('/course/{id}/module/{moduleId}/live/{scId}', Live::class);
 
+    Route::get('/user', Index::class);
 
-Route::get('/course', CourseIndex::class);
-Route::get('/course/{id}', CourseDetail::class);
-Route::get('/course/{id}/module/{moduleId}', CourseModule::class);
-Route::get('/course/{id}/module/{moduleId}/text/{scId}', Text::class);
-Route::get('/course/{id}/module/{moduleId}/video/{scId}', Video::class);
-Route::get('/course/{id}/module/{moduleId}/assignment/{scId}', Assignment::class);
-Route::get('/course/{id}/module/{moduleId}/quiz/{scId}', Quiz::class);
-Route::get('/course/{id}/module/{moduleId}/live/{scId}', Live::class);
-
-
-Route::get('/user', Index::class);
-
-
-Route::get('/mentor', MentorIndex::class);
+    Route::get('/mentor', MentorIndex::class);
+});

@@ -5,6 +5,7 @@ namespace App\Livewire\Course;
 use App\Models\ModuleResource;
 use App\Models\ResourceFile;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -26,14 +27,14 @@ class Text extends Component
         $this->duration = $data->duration_in_minute;
         $this->content = $data->content;
         $this->title = $data->title;
-        $this->dataTable = ResourceFile::where('module_resource_id', decrypt($this->scId))->get();
     }
 
     public function render()
     {
+        $this->dataTable = ResourceFile::where('module_resource_id', decrypt($this->scId))->get();
         $header = [
-            ['key' => 'number', 'label' => '#', 'class' => 'w-1'],
-            ['key' => 'title', 'label' => 'File Name'],
+            ['key' => 'number', 'label' => '#', 'class' => 'w-1 text-black'],
+            ['key' => 'title', 'label' => 'File Name', 'class' => 'text-black'],
         ];
         return view('livewire.course.text',[
             'headers' => $header
@@ -79,5 +80,11 @@ class Text extends Component
             DB::rollBack();
             throw $th;
         }
+    }
+
+    #[On('update-value-from-editor')]
+    public function updateValueFromEditor($value, $type, $char)
+    {
+        $this->content = $value;
     }
 }

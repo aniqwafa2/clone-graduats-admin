@@ -1,5 +1,5 @@
 <div>
-    <x-header title="Detail" subtitle="more detail is here" separator progress-indicator>
+    <x-header title="Detail" subtitle="Course Detail Information" separator progress-indicator>
         <x-slot:actions>
             <x-button icon="o-pencil-square" class="btn-primary" wire:click="openModalEdit" />
             <x-button icon="o-arrow-uturn-left" class="btn-primary" link="/course" />
@@ -8,100 +8,113 @@
 
     <div class="flex items-start mb-20">
         <div class="w-1/3 object-cover">
-            <img src="{{ asset('storage/' . $data->thumbnail_image ?? 'profile_pictures/no_photo.jpg') }}"
+            <img src="{{ asset('storage/' . $course->thumbnail_image ?? 'profile_pictures/no_photo.jpg') }}"
                 alt="" class=" ">
         </div>
         <div class="lg:ml-8 md:ml-6 w-2/3">
             <div class="pb-6">
-                <p class="text-sm leading-none text-gray-600 dark:text-gray-300 capitalize">title</p>
-                <h1 class="lg:text-2xl text-xl font-semibold lg:leading-6 leading-7 text-gray-800 dark:text-black mt-2">
-                    {{ $data->title }}</h1>
+                <p class="text-sm leading-none capitalize font-semibold">title</p>
+                <h1 class="lg:text-2xl text-xl font-semibold lg:leading-6 leading-7 text-gray-800  mt-2">
+                    {{ $course->title }}</h1>
             </div>
 
             <div class="pb-6">
-                <p class="text-sm leading-none text-gray-600 dark:text-gray-300 capitalize">thumbnail video</p>
-                <h1 class="lg:text-2xl text-xl font-semibold lg:leading-6 leading-7 text-gray-800 dark:text-black mt-2">
-                    {{ $data->thumbnail_video ?? '-' }}</h1>
+                <p class="text-sm leading-none capitalize font-semibold">thumbnail video</p>
+                <h1 class=" text-gray-800  mt-2">
+                    {{ $course->thumbnail_video ?? '-' }}</h1>
             </div>
 
             <div class="pb-6">
                 @php
-                    $mentorProfile = $data->mentors[0]->with('userProfile');
+                    $mentor = $course->mentors->first();
                 @endphp
-                <p class="text-sm leading-none text-gray-600 dark:text-gray-300 capitalize mb-2">Mentor</p>
-                <x-avatar image=" {{ $data->mentors[0]->profile_picture }}" title="{{ $data->mentors[0]->name }}"
-                    subtitle="{{ $data->mentors[0]->userProfile->profession }}" class="!w-10" />
+                <p class="text-sm leading-none capitalize mb-2 font-semibold">Mentor</p>
+                <div class="flex items-center gap-3">
+                    <img class="w-9 h-9 rounded-full"
+                        src="https://ui-avatars.com/api/?name={{ $mentor ? $mentor->name : '' }}" alt="">
+                    <div class="">
+                        <div class=" font-semibold">{{ $mentor ? $mentor->name : '-' }}
+                        </div>
+                        <div class="text-sm">{{ $mentor ? $mentor->userProfile->profession : '-' }}</div>
+                    </div>
+                </div>
             </div>
 
-            <div class=" mb-10 dark:text-black">
-                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eligendi modi, inventore architecto
-                    veritatis explicabo molestiae maiores qui minima blanditiis nihil quae facere consequatur doloremque
-                    dolor animi, nemo atque. Voluptatum, corrupti? Lorem ipsum dolor sit amet consectetur adipisicing
-                    elit. Quidem hic culpa ullam in quae quibusdam aliquam suscipit provident, reiciendis veniam aut
-                    vitae asperiores harum voluptas libero? Officiis hic quo qui!</p>
+            <div class="text-gray-800 mb-10 ">
+                <p>
+                    {{$course->description}}
+                </p>
             </div>
             <div class="grid grid-flow-row grid-cols-2">
                 <div class="space-y-1 pb-4">
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Price:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">
-                        {{ number_format($data->price, 0, ',', '.') }}</p>
+                    <p class="text-sm leading-4 capitalize font-semibold">Price:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">
+                        {{ number_format($course->price, 0, ',', '.') }}</p>
                 </div>
                 <div class="space-y-1 pb-4 ">
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Discount:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">
-                        {{ number_format($data->discount, 0, ',', '.') }}</p>
+                    <p class="text-sm leading-4  capitalize font-semibold">Discount:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">
+                        {{ number_format($course->discount, 0, ',', '.') }}</p>
                 </div>
                 <div class="space-y-1 pb-4">
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">type:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">{{ $data->type->name }}</p>
+                    <p class="text-sm leading-4 capitalize font-semibold">type:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">{{ $course->type->name }}</p>
                 </div>
                 <div class="space-y-1 pb-4">
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Learning mode:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">
-                        {{ $data->learningMode->name }}</p>
+                    <p class="text-sm leading-4 capitalize font-semibold">Learning mode:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">
+                        {{ $course->learningMode->name }}</p>
                 </div>
                 <div class="space-y-1 pb-4">
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Place:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">{{ $data->place ?? '-' }}
+                    <p class="text-sm leading-4 capitalize font-semibold">Place:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">{{ $course->place ?? '-' }}
                     </p>
                 </div>
                 <div class="space-y-1 pb-4">
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Quota:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">
-                        {{ $data->is_quota_limited ? $data->quota_amount : 'Unlimited' }}</p>
+                    <p class="text-sm leading-4 capitalize font-semibold">Quota:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">
+                        {{ $course->is_quota_limited ? $course->quota_amount : 'Unlimited' }}</p>
                 </div>
                 <div class="space-y-1 pb-4">
                     @php
-                        $startDate = date_create($data->registration_start_date);
-                        $endDate = date_create($data->registration_end_date);
+                        $startDate = date_create($course->registration_start_date);
+                        $endDate = date_create($course->registration_end_date);
                     @endphp
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Registration Date:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">
-                        {{ $data->is_registration_limited ? date_format($startDate, 'd M Y') . ' - ' . date_format($endDate, 'd M Y') : 'Unlimited' }}
+                    <p class="text-sm leading-4  capitalize font-semibold">Registration Date:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">
+                        {{ $course->is_registration_limited ? date_format($startDate, 'd M Y') . ' - ' . date_format($endDate, 'd M Y') : 'Unlimited' }}
                     </p>
                 </div>
                 <div class="space-y-1 pb-4">
                     @php
-                        $startAccess = date_create($data->access_start_date);
-                        $endAccess = date_create($data->access_end_date);
+                        $startAccess = date_create($course->access_start_date);
+                        $endAccess = date_create($course->access_end_date);
                     @endphp
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Accessible Date:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">
-                        {{ $data->is_access_limited ? date_format($startAccess, 'd M Y') . ' - ' . date_format($endAccess, 'd M Y') : 'Unlimited' }}
+                    <p class="text-sm leading-4 capitalize font-semibold">Accessible Date:</p>
+                    <p class="text-base leading-4 text-gray-800  capitalize">
+                        {{ $course->is_access_limited ? date_format($startAccess, 'd M Y') . ' - ' . date_format($endAccess, 'd M Y') : 'Unlimited' }}
                     </p>
                 </div>
                 <div class="space-y-1 pb-4">
-                    <p class="text-sm leading-4 text-gray-800 dark:text-gray-300 capitalize ">Categories:</p>
-                    <p class="text-base leading-4 text-gray-800 dark:text-black capitalize">{{ '-' }}</p>
+                    <p class="text-sm leading-4  capitalize font-semibold">Categories:</p>
+                    <p class="text-base leading-4 text-gray-800 capitalize">
+                        @foreach ($course->categories as $category)
+                            #{{$category->name}},
+                        @endforeach
+                    </p>
                 </div>
             </div>
 
 
-            <div class="mt-10">
-                <p class="text-sm leading-none text-gray-600 dark:text-gray-300 capitalize">Benefits</p>
-                @foreach ($data->benefits as $item)
-                    <x-list-item :item="$item" class="text-base" />
-                @endforeach
+            <div class="mt-5">
+                <p class="text-sm font-semibold leading-none capitalize">Benefits:</p>
+                <ul class="text-gray-800 ml-5">
+                    @foreach ($course->benefits as $benefit)
+                        <li class="list-decimal">
+                            {{$benefit->name}}
+                        </li>
+                    @endforeach
+                </ul>
             </div>
         </div>
     </div>
@@ -113,7 +126,7 @@
             <x-button icon="o-plus" class="btn-primary btn-sm" @click="$wire.modalAddModule = true" />
         </x-slot:actions>
     </x-header>
-    <x-table :headers="$headers" :rows="$data->modules">
+    <x-table :headers="$headers" :rows="$course->modules">
         @scope('cell_detail', $row)
             <div class="flex flex-col gap-x-2">
                 <div class=" font-semibold text-black">Title</div>
@@ -163,10 +176,10 @@
         @endscope
 
         {{-- Special `actions` slot --}}
-        @scope('actions', $data)
+        @scope('actions', $course)
             <div class="flex flex-row">
-                <x-button icon="gmdi.crop-free-s" wire:click="viewDetail({{ $data->id }})" spinner class="btn-xl" />
-                <x-button icon="o-pencil" wire:click="openModalEditModule({{ $data->id }})" spinner class="btn-xl" />
+                <x-button icon="gmdi.crop-free-s" wire:click="viewDetail({{ $course->id }})" spinner class="btn-xl" />
+                <x-button icon="o-pencil" wire:click="openModalEditModule({{ $course->id }})" spinner class="btn-xl" />
             </div>
         @endscope
     </x-table>

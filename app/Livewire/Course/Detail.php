@@ -37,11 +37,11 @@ class Detail extends Component
     #[Validate('image|nullable')]
     public $picture;
 
-    public $data;
+    public $course;
 
     public function mount()
     {
-        $this->data = Course::with('modules', 'type', 'mentors.userProfile', 'learningMode', 'benefits', 'modules.moduleResources')->find(decrypt($this->id));
+        $this->course = Course::with('modules', 'type', 'mentors.userProfile', 'learningMode', 'benefits', 'modules.moduleResources')->find(decrypt($this->id));
     }
 
     public function render()
@@ -279,4 +279,5 @@ class Detail extends Component
     {
         $this->redirect('/course/' . $this->id . '/module/' . encrypt($i));
     }
+
 }

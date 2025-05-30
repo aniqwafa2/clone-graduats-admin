@@ -63,10 +63,10 @@ class Video extends Component
         }
 
         $this->dataTable = VideoSegment::where('module_resource_id', decrypt($this->scId))->get();
-        $this->titleTime = null;
-        $this->startTime = null;
-        $this->endTime = null;
-        $this->modalAdd = false;
+        $this->reset('titleTime');
+        $this->reset('startTime');
+        $this->reset('endTime');
+        $this->reset('modalAdd');
     }
 
     public function save()
@@ -82,13 +82,14 @@ class Video extends Component
             DB::rollback();
             throw $th;
         }
+        $this->data = ModuleResource::find(decrypt($this->scId));
     }
 
     public function closeModalAdd()
     {
-        $this->modalAdd = false;
-        $this->titleTime =  null;
-        $this->startTime = null;
-        $this->endTime = null;
+        $this->reset('modalAdd');
+        $this->reset('titleTime');
+        $this->reset('startTime');
+        $this->reset('endTime');
     }
 }

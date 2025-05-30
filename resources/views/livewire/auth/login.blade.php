@@ -4,15 +4,12 @@
         <div class="flex w-[30rem] flex-col space-y-10">
             <div class="text-center text-4xl font-medium ">Log In</div>
 
-            <x-input label="Email" inline wire:model="email"/>
+            <x-input label="Email" inline wire:model="email" />
 
-            <x-password label="Password" wire:model="password" right inline/>
+            <x-password label="Password" wire:model="password" right inline />
 
-            <x-button label="Login" class="btn-block btn-primary" type="submit" spinner="login/>
-
-            <a href="#"
-                class="transform text-center font-semibold text-gray-500 duration-300 hover:text-gray-300">FORGOT
-                PASSWORD?</a>
+            <x-button label="Login" class="btn-block btn-primary" type="submit"
+                spinner="login"/>
         </div>
     </x-form>
 </div>

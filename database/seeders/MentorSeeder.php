@@ -17,7 +17,7 @@ class MentorSeeder extends Seeder
         // Create the role and permission if they don't exist
         $role2 = Role::firstOrCreate(['name' => 'mentor']);
         // Create the user with profile
-        User::factory()->count(1)->create()->each(function ($user) use ($role2) {
+        User::factory()->count(5)->create()->each(function ($user) use ($role2) {
             $user->assignRole($role2);
             $user->userProfile()->create(
                 [
