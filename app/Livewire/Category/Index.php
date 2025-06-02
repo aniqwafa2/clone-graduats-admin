@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Category;
 
-use App\Models\category;
+use App\Models\Category;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -26,7 +26,7 @@ class Index extends Component
 
     public function render()
     {
-        $data = category::where('name', 'like', '%' . $this->search . '%')->get();
+        $data = Category::where('name', 'like', '%' . $this->search . '%')->get();
         $header = [
             ['key' => 'number', 'label' => '#', 'class' => 'w-1'],
             ['key' => 'icon', 'label' => 'icon', 'class' => 'w-32'],

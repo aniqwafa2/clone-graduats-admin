@@ -19,6 +19,7 @@ use App\Livewire\Order\Index as OrderIndex;
 use App\Livewire\Type\Index as TypeIndex;
 use App\Livewire\User\Index;
 use App\Livewire\Welcome;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
@@ -38,6 +39,16 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 Route::get('/login', Login::class)->name('login');
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/run-setup', function () {
+        Artisan::call('storage:link');
+        Artisan::call('optimize');
+
+        return response()->json([
+            'message' => 'Storage linked and app optimized successfully!'
+        ]);
+    });
+
+
     Route::get('/', DashboardIndex::class)->name('home');
     Route::get('/dashboard', DashboardIndex::class)->name('dashboard');
     Route::get('/logout', function () {
