@@ -18,6 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('module_resource_id');
             $table->unsignedBigInteger('course_module_id');
             $table->string('file_attachment')->nullable()->default(null);
+            $table->string('score')->default(0);
             $table->boolean('is_completed')->default(false);
             $table->timestamps();
         });

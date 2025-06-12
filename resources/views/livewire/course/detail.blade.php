@@ -211,7 +211,7 @@
             @if ($picture)
                 <img class=" w-32" src="{{ $picture->temporaryUrl() }}">
             @endif
-            <x-input label="Link Video" wire:model="video" />
+            <x-input label="Link Video" wire:model="linkVideo" />
             <x-input label="Place" wire:model="place" />
             <div class=" grid grid-cols-2 gap-3">
                 <x-select label="Type" :options="$courseTypes" wire:model="typeId" placeholder="Select a type" />
@@ -281,7 +281,7 @@
                     ]);
                 }
             @endphp
-            <x-select label="Sort Order" :options="$option" wire:model="oduleOrder" />
+            <x-select label="Sort Order" :options="$option" wire:model="moduleOrder" />
             <x-textarea label="Decription" wire:model="moduleDescription" placeholder="Write here..."
                 hint="Max 1000 chars" rows="3" />
             <x-slot:actions>
