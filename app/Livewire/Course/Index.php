@@ -62,7 +62,7 @@ class Index extends Component
                 'quota' => 'numeric|nullable',
                 'title' => 'required',
                 'description' => 'required',
-                'price' => 'required',
+                'price' => 'required|integer|max:2147483647',
                 'mentor' => 'required',
                 'picture' => 'required',
                 'place' => 'required',
@@ -71,6 +71,19 @@ class Index extends Component
             ],
 
         );
+        if ($this->isRegistrationLimited) {
+            $this->validate([
+                'registration_start_date' => 'required|date',
+                'registration_end_date' => 'required|date|after_or_equal:registration_start_date',
+            ]);
+        }
+
+        if ($this->isAccessLimited) {
+            $this->validate([
+                'access_start_date' => 'required|date',
+                'access_end_date' => 'required|date|after_or_equal:access_start_date',
+            ]);
+        }
 
         // Image Checking
         if ($this->picture) {

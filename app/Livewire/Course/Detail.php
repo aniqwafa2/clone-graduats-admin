@@ -135,6 +135,35 @@ class Detail extends Component
             $path = $this->linkPicture;
         }
 
+        $this->validate(
+            [
+                'quota' => 'numeric|nullable',
+                'title' => 'required',
+                'description' => 'required',
+                'price' => 'required|integer|max:2147483647',
+                'mentor' => 'required',
+                'picture' => 'required',
+                'place' => 'required',
+                'typeId' => 'required',
+                'learningModeId' => 'required',
+            ],
+
+        );
+
+        if ($this->isRegistrationLimited) {
+            $this->validate([
+                'registration_start_date' => 'required|date',
+                'registration_end_date' => 'required|date|after_or_equal:registration_start_date',
+            ]);
+        }
+
+        if ($this->isAccessLimited) {
+            $this->validate([
+                'access_start_date' => 'required|date',
+                'access_end_date' => 'required|date|after_or_equal:access_start_date',
+            ]);
+        }
+
         Course::where('id', decrypt($this->id))->update([
             'title' => $this->title,
             'description' => $this->description,
@@ -197,7 +226,7 @@ class Detail extends Component
             'sort_order' => $sum > 0 ? $sum + 1 : 1,
         ]);
 
-        $this->reset('moduleTitle', 'moduleSubtitle', 'moduleDescription', 'moduleOrder', 'modalAddModule');
+        $this->reset('moduleTitle', 'moduleSubTitle', 'moduleDescription', 'moduleOrder', 'modalAddModule');
     }
 
     public function closeModalAddModule()
@@ -221,7 +250,7 @@ class Detail extends Component
 
     public function closeModalEditModule()
     {
-        $this->reset('moduleTitle', 'moduleSubtitle', 'moduleDescription', 'moduleOrder', 'modalSum','modalEditModule');
+        $this->reset('moduleTitle', 'moduleSubtitle', 'moduleDescription', 'moduleOrder', 'modalSum', 'modalEditModule');
     }
 
     public function saveEditModule()
