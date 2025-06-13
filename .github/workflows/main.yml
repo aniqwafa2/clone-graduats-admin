@@ -1,0 +1,115 @@
+name: Deployment Laravel Multi-Lingkungan
+
+on:
+  push:
+    branches:
+      - main    # Untuk deployment ke produksi
+      - develop # Untuk deployment ke staging/development
+
+jobs:
+  web-deploy:
+    name: Deploy ke Server
+    runs-on: ubuntu-latest
+
+    #environment: # Opsional tapi sangat disarankan untuk keamanan
+      # Anda bisa mendefinisikan environment di sini
+      # dan mengaitkannya dengan GitHub Environments (Settings -> Environments)
+      # Ini memungkinkan Anda memiliki rahasia yang spesifik per environment
+      # Misalnya:
+      # production:
+      #   url: ${{ secrets.PROD_APP_URL }}
+      # develop:
+      #   url: ${{ secrets.DEV_APP_URL }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # --- CI Steps (Opsional tapi Direkomendasikan) ---
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, curl, pdo_mysql, bcmath, soap, intl, zip
+          tools: composer
+
+      - name: Install Composer Dependencies (untuk CI tests)
+        run: composer install --no-dev --prefer-dist
+
+      # - name: Run PHPUnit Tests
+      #   run: php artisan test
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install NPM Dependencies (untuk CI tests/linting)
+        run: npm install
+
+      - name: Genrate Front end asset
+        run: npm run build
+
+      # --- CD Steps (Deployment ke cPanel via FTP) ---
+
+      # Deployment ke Lingkungan PRODUKSI (ketika push ke branch 'main')
+      - name: FTP Deploy ke PRODUKSI
+        if: github.ref == 'refs/heads/main'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER_PROD }}
+          username: ${{ secrets.FTP_USERNAME_PROD }}
+          password: ${{ secrets.FTP_PASSWORD_PROD }}
+          server-dir: ${{ secrets.FTP_DIR_PROD }}
+          local-dir: ./
+          port: 2121
+          protocol: ftps
+          exclude: |
+            .git/
+            .git/**
+            .github/
+            .github/**
+            node_modules
+            node_modules/
+            node_modules/**
+            vendor
+            vendor/
+            vendor/**
+            .env
+            .env.example
+            public/hot
+            public/storage
+            public/storage/**
+            storage/*.key
+            storage/pail
+
+      # Deployment ke Lingkungan DEVELOPMENT/STAGING (ketika push ke branch 'develop')
+      - name: FTP Deploy ke DEVELOPMENT/STAGING
+        if: github.ref == 'refs/heads/develop'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER_PROD }}
+          username: ${{ secrets.FTP_USERNAME_PROD }}
+          password: ${{ secrets.FTP_PASSWORD_PROD }}
+          server-dir: ${{ secrets.FTP_DIR_DEV }}
+          local-dir: ./
+          port: 2121
+          protocol: ftps
+          exclude: |
+            .git/
+            .git/**
+            .github/
+            .github/**
+            node_modules
+            node_modules/
+            node_modules/**
+            vendor
+            vendor/
+            vendor/**
+            .env
+            .env.example
+            public/hot
+            public/storage
+            public/storage/**
+            storage/*.key
+            storage/pail
