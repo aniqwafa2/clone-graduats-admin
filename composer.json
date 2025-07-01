@@ -8,6 +8,7 @@
     "require": {
         "php": "^8.2",
         "codeat3/blade-google-material-design-icons": "^1.20",
+        "firebase/php-jwt": "^6.11",
         "joelwmale/livewire-quill": "^5.0",
         "laravel/framework": "^11.31",
         "laravel/sanctum": "^4.0",
