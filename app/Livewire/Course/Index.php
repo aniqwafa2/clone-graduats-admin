@@ -160,6 +160,8 @@ class Index extends Component
             'benefitIds',
             'modalAdd'
         );
+
+        $this->resetPage();
     }
 
     public function closeModalAdd()

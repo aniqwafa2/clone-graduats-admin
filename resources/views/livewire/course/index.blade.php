@@ -48,8 +48,8 @@
                 @endscope
             </x-choices>
             <div class=" grid grid-cols-2 gap-3">
-                <x-input label="Default Price" wire:model="price" prefix="RP" money locale="id-ID" />
-                <x-input label="Dicount" wire:model="discount" prefix="RP" money locale="id-ID" />
+                <x-input label="Default Price" wire:model="price" prefix="RP"  />
+                <x-input label="Dicount" wire:model="discount" prefix="RP"  />
             </div>
             <x-textarea label="Decription" wire:model="description" placeholder="Write here..." hint="Max 1000 chars"
                 rows="3" />
@@ -64,9 +64,9 @@
                 <x-select label="Learning Mode" :options="$courseLearningModes" wire:model="learningModeId"
                     placeholder="Select learning mode" />
             </div>
-            <x-choices-offline label="Category" wire:model="categoryIds" :options="$courseCategories" placeholder="Search ..."
+            <x-choices-offline label="Category" wire:model="categoryIds" wire:ignore :options="$courseCategories" placeholder="Search ..."
                 searchable />
-            <x-choices-offline label="Benefit" wire:model="benefitIds" :options="$courseBenefits" placeholder="Search ..."
+            <x-choices-offline label="Benefit" wire:model="benefitIds" wire:ignore :options="$courseBenefits" placeholder="Search ..."
                 searchable />
             <div class="flex">
                 <x-toggle label="Limited Quota" wire:model.live="isQuotaLimited" right />

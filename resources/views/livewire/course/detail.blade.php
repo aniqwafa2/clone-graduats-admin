@@ -202,8 +202,8 @@
                 @endscope
             </x-choices>
             <div class=" grid grid-cols-2 gap-3">
-                <x-input label="Default Price" wire:model="price" prefix="RP" money locale="id-ID" />
-                <x-input label="Dicount" wire:model="discount" prefix="RP" money locale="id-ID" />
+                <x-input label="Default Price" wire:model="price" prefix="RP" />
+                <x-input label="Dicount" wire:model="discount" prefix="RP" />
             </div>
             <x-textarea label="Decription" wire:model="description" placeholder="Write here..."
                 hint="Max 1000 chars" rows="3" />
@@ -214,8 +214,8 @@
             <x-input label="Link Video" wire:model="linkVideo" />
             <x-input label="Place" wire:model="place" />
             <div class=" grid grid-cols-2 gap-3">
-                <x-select label="Type" :options="$courseTypes" wire:model="typeId" placeholder="Select a type" />
-                <x-select label="Learning Mode" :options="$courseLearningModes" wire:model="learningModeId"
+                <x-select label="Type" :options="$courseTypes" wire:model="typeId" wire:ignore placeholder="Select a type" />
+                <x-select label="Learning Mode" :options="$courseLearningModes" wire:model="learningModeId" wire:ignore
                     placeholder="Select learning mode" />
             </div>
             <x-choices-offline label="Category" wire:model="categoryIds" :options="$courseCategories" placeholder="Search ..."
