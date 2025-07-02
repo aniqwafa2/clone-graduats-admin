@@ -14,9 +14,11 @@ use App\Models\User;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 
 class Index extends Component
 {
+    use WithPagination;
     public $search = '';
     public bool $modalAdd = false;
 
