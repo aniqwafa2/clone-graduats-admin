@@ -142,7 +142,6 @@ class Detail extends Component
                 'description' => 'required',
                 'price' => 'required|integer|max:2147483647',
                 'mentor' => 'required',
-                'picture' => 'required',
                 'place' => 'required',
                 'typeId' => 'required',
                 'learningModeId' => 'required',
@@ -152,15 +151,15 @@ class Detail extends Component
 
         if ($this->isRegistrationLimited) {
             $this->validate([
-                'registration_start_date' => 'required|date',
-                'registration_end_date' => 'required|date|after_or_equal:registration_start_date',
+                'registrationStart' => 'required|date',
+                'registrationEnd' => 'required|date|after_or_equal:registrationStart',
             ]);
         }
 
         if ($this->isAccessLimited) {
             $this->validate([
-                'access_start_date' => 'required|date',
-                'access_end_date' => 'required|date|after_or_equal:access_start_date',
+                'accessStart' => 'required|date',
+                'accessEnd' => 'required|date|after_or_equal:accessStart',
             ]);
         }
 
