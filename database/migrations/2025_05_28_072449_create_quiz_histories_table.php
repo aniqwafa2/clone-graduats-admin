@@ -16,6 +16,8 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('module_resource_id');
             $table->integer('score')->nullable()->default(null);
+            $table->integer('total_right')->nullable()->default(null);
+            $table->integer('total_wrong')->nullable()->default(null);
             $table->enum('status',['pass', 'fail', 'ongoing'])->default('ongoing');
             $table->timestamps();
         });

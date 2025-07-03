@@ -100,29 +100,30 @@ class Detail extends Component
 
     public function closeModalEdit()
     {
-        $this->title = null;
-        $this->description = null;
-        $this->price = null;
-        $this->discount = null;
-        $this->linkPicture = null;
-        $this->linkVideo = null;
-        $this->picture = null;
-        $this->place = null;
-        $this->isQuotaLimited = null;
-        $this->mentor = null;
-        $this->quota = null;
-        $this->isRegistrationLimited = null;
-        $this->registrationStart = null;
-        $this->registrationEnd = null;
-        $this->isAccessLimited = null;
-        $this->accessStart = null;
-        $this->accessEnd = null;
-        $this->typeId = null;
-        $this->learningModeId = null;
-
-        $this->categoryIds = [];
-        $this->benefitIds = [];
-        $this->modalEdit = false;
+        $this->reset([
+            'title',
+            'description',
+            'price',
+            'discount',
+            'linkPicture',
+            'linkVideo',
+            'picture',
+            'place',
+            'isQuotaLimited',
+            'mentor',
+            'quota',
+            'isRegistrationLimited',
+            'registrationStart',
+            'registrationEnd',
+            'isAccessLimited',
+            'accessStart',
+            'accessEnd',
+            'typeId',
+            'learningModeId',
+            'categoryIds',
+            'benefitIds',
+            'modalEdit'
+        ]);
     }
 
     public function saveEdit()
@@ -132,6 +133,34 @@ class Detail extends Component
             $path = $this->picture->storePublicly('course_thumbnail_images', 'public');
         } else {
             $path = $this->linkPicture;
+        }
+
+        $this->validate(
+            [
+                'quota' => 'numeric|nullable',
+                'title' => 'required',
+                'description' => 'required',
+                'price' => 'required|integer|max:2147483647',
+                'mentor' => 'required',
+                'place' => 'required',
+                'typeId' => 'required',
+                'learningModeId' => 'required',
+            ],
+
+        );
+
+        if ($this->isRegistrationLimited) {
+            $this->validate([
+                'registrationStart' => 'required|date',
+                'registrationEnd' => 'required|date|after_or_equal:registrationStart',
+            ]);
+        }
+
+        if ($this->isAccessLimited) {
+            $this->validate([
+                'accessStart' => 'required|date',
+                'accessEnd' => 'required|date|after_or_equal:accessStart',
+            ]);
         }
 
         Course::where('id', decrypt($this->id))->update([
@@ -196,22 +225,12 @@ class Detail extends Component
             'sort_order' => $sum > 0 ? $sum + 1 : 1,
         ]);
 
-        $this->moduleTitle = null;
-        $this->moduleSubTitle = null;
-        $this->moduleDescription = null;
-        $this->moduleOrder = null;
-
-        $this->modalAddModule = false;
+        $this->reset('moduleTitle', 'moduleSubTitle', 'moduleDescription', 'moduleOrder', 'modalAddModule');
     }
 
     public function closeModalAddModule()
     {
-        $this->moduleTitle = null;
-        $this->moduleSubTitle = null;
-        $this->moduleDescription = null;
-        $this->moduleOrder = null;
-
-        $this->modalAddModule = false;
+        $this->reset('moduleTitle', 'moduleSubtitle', 'moduleDescription', 'moduleOrder', 'modalAddModule');
     }
 
     public function openModalEditModule($i)
@@ -230,13 +249,7 @@ class Detail extends Component
 
     public function closeModalEditModule()
     {
-        $this->moduleTitle = null;
-        $this->moduleSubTitle = null;
-        $this->moduleDescription = null;
-        $this->moduleOrder = null;
-        $this->moduleSum = null;
-
-        $this->modalEditModule = false;
+        $this->reset('moduleTitle', 'moduleSubtitle', 'moduleDescription', 'moduleOrder', 'modalSum', 'modalEditModule');
     }
 
     public function saveEditModule()
@@ -279,5 +292,4 @@ class Detail extends Component
     {
         $this->redirect('/course/' . $this->id . '/module/' . encrypt($i));
     }
-
 }

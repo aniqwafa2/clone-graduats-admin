@@ -13,16 +13,18 @@ use App\Livewire\Course\Text;
 use App\Livewire\Course\Video;
 use App\Livewire\Dashboard\Index as DashboardIndex;
 use App\Livewire\LearningMode\Index as LearningModeIndex;
-use App\Livewire\LessonType\Index as LessonTypeIndex;
 use App\Livewire\Mentor\Index as MentorIndex;
 use App\Livewire\Order\Index as OrderIndex;
 use App\Livewire\Type\Index as TypeIndex;
 use App\Livewire\User\Index;
 use App\Livewire\Welcome;
+
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
+
+use App\Livewire\LessonType\Index as LessonTypeIndex;
 
 /*
 |--------------------------------------------------------------------------

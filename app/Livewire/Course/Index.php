@@ -14,9 +14,11 @@ use App\Models\User;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 
 class Index extends Component
 {
+    use WithPagination;
     public $search = '';
     public bool $modalAdd = false;
 
@@ -62,7 +64,7 @@ class Index extends Component
                 'quota' => 'numeric|nullable',
                 'title' => 'required',
                 'description' => 'required',
-                'price' => 'required',
+                'price' => 'required|integer|max:2147483647',
                 'mentor' => 'required',
                 'picture' => 'required',
                 'place' => 'required',
@@ -71,6 +73,19 @@ class Index extends Component
             ],
 
         );
+        if ($this->isRegistrationLimited) {
+            $this->validate([
+                'registration_start_date' => 'required|date',
+                'registration_end_date' => 'required|date|after_or_equal:registration_start_date',
+            ]);
+        }
+
+        if ($this->isAccessLimited) {
+            $this->validate([
+                'access_start_date' => 'required|date',
+                'access_end_date' => 'required|date|after_or_equal:access_start_date',
+            ]);
+        }
 
         // Image Checking
         if ($this->picture) {
@@ -147,6 +162,8 @@ class Index extends Component
             'benefitIds',
             'modalAdd'
         );
+
+        $this->resetPage();
     }
 
     public function closeModalAdd()
