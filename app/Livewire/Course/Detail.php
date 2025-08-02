@@ -279,7 +279,7 @@ class Detail extends Component
             'title' => $this->moduleTitle,
             'sub_title' => $this->moduleSubTitle,
             'description' => $this->moduleDescription,
-            'sort_order' => $sum > 0 ? $sum + 1 : 1,
+            'sort_order' => $this->moduleSum  > 0 ? $this->moduleSum  + 1 : 1,
         ]);
 
         $this->moduleTitle = null;
