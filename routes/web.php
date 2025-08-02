@@ -13,9 +13,12 @@ use App\Livewire\Course\Text;
 use App\Livewire\Course\Video;
 use App\Livewire\Dashboard\Index as DashboardIndex;
 use App\Livewire\LearningMode\Index as LearningModeIndex;
+use App\Livewire\LearningOutcomes\Detail;
+use App\Livewire\LearningOutcomes\ResourceOutcomes;
 use App\Livewire\Mentor\Index as MentorIndex;
 use App\Livewire\Order\Index as OrderIndex;
 use App\Livewire\Type\Index as TypeIndex;
+use App\Livewire\LearningOutcomes\Index as LearningOutcomesIndex;
 use App\Livewire\User\Index;
 use App\Livewire\Welcome;
 
@@ -61,6 +64,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/category', CategoryIndex::class);
     Route::get('/type', TypeIndex::class);
     Route::get('/learning-mode', LearningModeIndex::class);
+    Route::get('/learning-outcomes', LearningOutcomesindex::class);
+    Route::get('/learning-outcomes/{id}', Detail::class);
+    Route::get('/learning-outcomes/{id}/resource/{scId}', ResourceOutcomes::class);
     Route::get('/benefit', BenefitIndex::class);
 
     Route::get('/order', OrderIndex::class);

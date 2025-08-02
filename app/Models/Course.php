@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Course extends Model
@@ -46,5 +47,10 @@ class Course extends Model
     public function resources(): HasMany
     {
         return $this->hasMany(ModuleResource::class);
+    }
+
+    public function userEnrollments(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'enrollments');
     }
 }

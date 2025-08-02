@@ -96,6 +96,7 @@
                 <x-menu-item title="Dashboard" icon="o-chart-bar-square" link="/dashboard" />
                 <x-menu-item title="Course" icon="o-book-open" link="/course" />
                 <x-menu-item title="Order" icon="o-shopping-cart" link="/order" />
+                <x-menu-item title="Learning Outcomes" icon="m-presentation-chart-bar" link="/learning-outcomes" />
                 <x-menu-sub title="Settings" icon="o-cog-6-tooth">
                     <x-menu-item title="Category" icon="o-queue-list" link="/category" />
                     <x-menu-item title="Benefit" icon="o-queue-list" link="/benefit" />
